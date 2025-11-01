@@ -18,6 +18,29 @@ This Python project removes backgrounds from images while preserving original re
 
 ## Installation
 
+### Option 1: Docker (Recomendado)
+
+La forma más fácil de ejecutar la aplicación es usando Docker:
+
+```bash
+# Build and run with docker-compose
+docker-compose up -d
+
+# Or build manually
+docker build -t rm-py .
+docker run -p 5001:5001 rm-py
+```
+
+Luego abre tu navegador en: **http://localhost:5001**
+
+Para detener el contenedor:
+
+```bash
+docker-compose down
+```
+
+### Option 2: Local Installation
+
 Create a virtual environment and install dependencies:
 
 ```bash
