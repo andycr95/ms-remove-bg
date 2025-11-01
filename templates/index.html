@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remover Fondo de Imagen</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🖼️ Remover Fondo de Imagen</h1>
+            <p>Sube una imagen y elimina el fondo sin perder calidad</p>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p>Arrastra una imagen aquí o haz clic para seleccionar</p>
+                    <p class="hint">PNG, JPG, JPEG, GIF, BMP, WEBP (máx. 16MB)</p>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                </div>
+            </div>
+
+            <div class="images-container" id="imagesContainer" style="display: none;">
+                <div class="image-box">
+                    <h3>Original</h3>
+                    <div class="image-wrapper">
+                        <img id="originalImage" alt="Imagen original">
+                    </div>
+                </div>
+
+                <div class="arrow">→</div>
+
+                <div class="image-box">
+                    <h3>Sin Fondo</h3>
+                    <div class="image-wrapper" id="resultWrapper">
+                        <div class="loader" id="loader">
+                            <div class="spinner"></div>
+                            <p>Procesando...</p>
+                        </div>
+                        <img id="resultImage" alt="Resultado" style="display: none;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions" id="actions" style="display: none;">
+                <button id="downloadBtn" class="btn btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Descargar Imagen
+                </button>
+                <button id="newImageBtn" class="btn btn-secondary">
+                    Nueva Imagen
+                </button>
+            </div>
+
+            <div id="errorMessage" class="error-message" style="display: none;"></div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
